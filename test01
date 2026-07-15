@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(to top, #f8fff8, #ffffff);
+  overflow: hidden;
+  text-align: center;
+}
+
+/* Judul */
+h1 {
+  margin-top: 70px;
+  color: #4caf50;
+  opacity: 0;
+  animation: fadeIn 2s forwards;
+}
+
+h2 {
+  color: #2e7d32;
+  opacity: 0;
+  animation: fadeIn 3s forwards;
+}
+
+/* Tombol */
+button {
+  padding: 12px 25px;
+  margin-top: 20px;
+  border: none;
+  border-radius: 25px;
+  background-color: #81c784;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* Surat */
+.letter {
+  width: 80%;
+  max-width: 300px;
+  margin: 20px auto;
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  transform: scale(0);
+  transition: 0.6s;
+}
+
+.letter.show {
+  transform: scale(1);
+}
+
+/* Bunga lily */
+.lily {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: white;
+  clip-path: polygon(50% 0%, 60% 35%, 100% 50%, 60% 65%, 50% 100%, 40% 65%, 0% 50%, 40% 35%);
+  opacity: 0.8;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(100vh) rotate(0deg); opacity:0; }
+  50% { opacity:0.8; }
+  100% { transform: translateY(-10vh) rotate(360deg); opacity:0; }
+}
+
+/* Confetti */
+.confetti {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #81c784;
+  animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Musik -->
+<audio autoplay loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-sunny.mp3" type="audio/mp3">
+</audio>
+
+<h1>🌸 Selamat Ulang Tahun 🌸</h1>
+<h2>Sabtuanauli Sihombing 💖</h2>
+
+<p>Hari ini spesial seperti taman bunga lily 🌷</p>
+
+<button onclick="openLetter()">💌 Buka Surat</button>
+
+<div class="letter" id="letter">
+  💖 Semoga kamu selalu bahagia, sehat,  
+  dan semua impianmu tercapai.  
+  Terima kasih sudah jadi teman terbaik! 💖
+</div>
+
+<script>
+function openLetter() {
+  document.getElementById("letter").classList.add("show");
+  createConfetti();
+}
+
+/* Bunga lily animasi */
+for (let i = 0; i < 40; i++) {
+  let lily = document.createElement("div");
+  lily.className = "lily";
+  lily.style.left = Math.random() * 100 + "vw";
+  lily.style.animationDuration = (6 + Math.random() * 6) + "s";
+  lily.style.width = lily.style.height = (10 + Math.random() * 20) + "px";
+  document.body.appendChild(lily);
+}
+
+/* Confetti */
+function createConfetti() {
+  for (let i = 0; i < 80; i++) {
+    let conf = document.createElement("div");
+    conf.className = "confetti";
+    conf.style.left = Math.random() * 100 + "vw";
+    conf.style.background = ["#81c784","#a5d6a7","#c8e6c9"][Math.floor(Math.random()*3)];
+    document.body.appendChild(conf);
+    setTimeout(()=> conf.remove(),3000);
+  }
+}
+</script>
+
+</body>
+</html>
